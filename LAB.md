@@ -1,5 +1,13 @@
 # LAB — день 5
 
+# Содержание
+
+- [Базовая задача — `01-history-detective`](#базовая-задача--01-history-detective)
+  - [Часть 1 — pickaxe и blame](#часть-1--pickaxe-и-blame)
+  - [Часть 2 — reset --hard и reflog](#часть-2--reset---hard-и-reflog)
+  - [Часть 3 — revert](#часть-3--revert)
+- [⭐1 — удалённая ветка](#1--удалённая-ветка)
+
 ## Базовая задача — `01-history-detective`
 
 ### Часть 1 — pickaxe и blame
@@ -56,3 +64,24 @@ Revert безопасен т.к. не изменяет цепочку истор
  - Revert для публичных веток;
  - Reset --hard для приватной ветки и очистки истории.
 ```
+---
+
+## ⭐1 — удалённая ветка
+
+Из `git reflog` использовали `a8fbf18 HEAD@{1}: commit: feat(vars): move db_password to vault variable`, Т.К. строка `checkout: moving from feat/security-hardening to main` содержит хеш кончика ветки в момент ухода с неё.
+
+![Удаление ветки локально и проверка списком веток](screenshots/star-1-branch-D-branch-a.png)
+
+```bash
+git branch feat/security-hardening a8fbf18
+```
+
+![Ветка восстановлена и проверка списком веток](screenshots/star-1-reflog-branch-log.png)
+
+
+```bash
+# git reflog | grep security-hardening
+93febcb HEAD@{0}: checkout: moving from feat/security-hardening to main
+93febcb HEAD@{2}: checkout: moving from main to feat/security-hardening
+```
+
